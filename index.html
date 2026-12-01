@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111216">
+  <meta name="description" content="Noname — hozzicalph_ / Phucnguyen">
+  <title>Noname</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="glass.css">
+  <script src="config.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="glass-lens.js" defer></script>
+</head>
+<body>
+  <svg id="glassFilterDefs" class="glass-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs id="glassFilters"></defs></svg>
+
+  <video id="bg-video" src="your-video.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="background-shade" aria-hidden="true"></div>
+  <audio id="music-audio" src="assets/heroes-tonight.mp3" preload="auto" playsinline></audio>
+  <div id="islandDock" class="island-dock">
+  <div id="dynamicIsland" class="dynamic-island glass" data-state="compact" role="group" aria-label="Trình phát nhạc Dynamic Island">
+    <button id="islandToggle" class="island-toggle" type="button" aria-label="Mở Dynamic Island" aria-expanded="false" aria-controls="islandContent">
+      <span class="island-label" id="islandLabel" aria-hidden="false"><span class="island-mini-disc" aria-hidden="true">♪</span><span class="island-compact-title" id="islandCompactTitle">Heroes Tonight</span><span class="eq-bars is-paused" id="islandEqBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+      <span class="island-heading" id="islandDetails" aria-hidden="true"><span class="island-track-copy"><strong id="islandTrackTitle">Heroes Tonight</strong><span id="islandTrackArtist">Janji feat. Johnning</span></span><span class="island-header-wave eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <div class="island-content" id="islandContent" aria-hidden="true" inert>
+      <div class="island-timeline"><label class="sr-only" for="islandSeek">Tua nhạc</label><input id="islandSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Tua nhạc"><div class="island-times"><span id="islandElapsed">0:00</span><span id="islandDuration">0:00</span></div></div>
+      <div class="island-controls">
+        <button class="island-control" id="islandPrevBtn" type="button" aria-label="Bài trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14L9 12zM5 5v14"/></svg></button>
+        <button class="island-control island-play" id="islandPlayBtn" type="button" aria-label="Phát nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="island-play-icon" d="M8 5v14l11-7z"/><path class="island-pause-icon" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg></button>
+        <button class="island-control" id="islandNextBtn" type="button" aria-label="Bài tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM18 5v14"/></svg></button>
+      </div>
+      <div class="island-options"><button class="island-library-button" id="islandPlaylistToggle" type="button" aria-label="Mở danh sách nhạc" aria-expanded="false" aria-controls="islandPlaylist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13M4 11h10M4 16h7m6-2v7m-3-3 3 3 3-3"/></svg><span>Chọn nhạc</span></button><div class="island-theme-picker" role="group" aria-label="Chất liệu Dynamic Island"><button class="island-theme-button" id="glassThemeBtn" type="button" aria-pressed="true" title="Liquid Glass trong suốt">Liquid</button><button class="island-theme-button" id="originalThemeBtn" type="button" aria-pressed="false" title="Nguyên bản × Liquid Glass">Fusion</button></div></div>
+      <span class="music-status" id="islandMusicStatus" role="status" aria-live="polite">Sẵn sàng phát</span>
+    </div>
+    <div class="island-progress" aria-hidden="true"><span id="islandProgress"></span></div>
+  </div>
+  <section class="island-playlist glass" id="islandPlaylist" aria-labelledby="islandPlaylistTitle" aria-hidden="true" inert>
+    <header class="playlist-header"><div><span class="playlist-eyebrow">GÓC ÂM NHẠC</span><h2 id="islandPlaylistTitle">Chọn một giai điệu</h2></div><button class="playlist-close" id="islandPlaylistClose" type="button" aria-label="Đóng danh sách nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></header>
+    <div class="playlist-heading"><span>DÀNH CHO HÔM NAY</span><span id="islandTrackCount">03 BÀI</span></div>
+    <div class="playlist-tracks" id="islandPlaylistTracks"></div>
+    <p class="playlist-footnote">Một chút nhạc, một chút bình yên.</p>
+  </section>
+  </div>
+  <main class="os-window">
+    <header class="topbar">
+      <span class="site-title glass" id="siteTitle">Noname</span>
+      <div class="clock-panel">
+        <button class="icon-button" id="muteBtn" type="button" aria-label="Tắt tiếng" title="Bật / tắt tiếng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="speaker-cross" d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <time id="clock" aria-label="Giờ Việt Nam">--:--:--</time>
+      </div>
+    </header>
+    <div class="main-grid">
+      <div class="column">
+        <section class="profile-card glass" aria-label="Hồ sơ cá nhân">
+          <div class="avatar-wrap"><img id="mainAvatar" class="avatar" data-avatar src="assets/avatar-anime.jpg" alt="Avatar hozzicalph_" draggable="false"></div>
+          <h1 data-profile-name>hozzicalph_</h1>
+          <p class="profile-subtitle" data-profile-subtitle>Phucnguyen</p>
+          <p class="role-line glass" aria-label="Vide coding, NN, Rèn luyện bản thân"><span id="roleText">Vide coding</span><span class="typing-caret" aria-hidden="true">|</span></p>
+        </section>
+        <section class="section-card glass social-card" aria-labelledby="socialTitle"><h2 id="socialTitle">SOCIAL</h2><div class="social-list" id="socialList"></div></section>
+      </div>
+      <div class="column">
+        <section class="section-card glass" aria-labelledby="infoTitle">
+          <h2 id="infoTitle">INFO</h2>
+          <button class="info-row birthday-row" id="ageRow" type="button" title="Chạm để xem đếm ngược sinh nhật" aria-label="Tuổi, chạm để đổi sang đếm ngược sinh nhật"><span class="row-icon" aria-hidden="true">◷</span><span class="info-label" id="ageLabel">TUỔI</span><span class="info-value" id="ageValue"></span></button>
+          <div class="info-row"><span class="row-icon" aria-hidden="true">⌖</span><span class="info-label" id="locationLabel">VỊ TRÍ</span><span class="info-value" id="locationValue"></span></div>
+          <div class="info-row"><span class="row-icon" aria-hidden="true">◇</span><span class="info-label" id="occupationLabel">NGHỀ</span><span class="info-value" id="occupationValue"></span></div>
+        </section>
+        <section class="section-card glass hobbies-card" aria-labelledby="hobbiesTitle"><h2 id="hobbiesTitle">HOBBIES</h2><div class="hobby-list" id="hobbyList"></div></section>
+      </div>
+    </div>
+    <footer class="page-footer"><span class="footer-text glass"><span id="footerBrand">Noname</span><span class="footer-separator">/</span><span data-profile-name>hozzicalph_</span><span class="footer-separator">·</span>© <span id="year">2026</span><span class="footer-separator">·</span><a id="musicCredit" href="https://ncs.io/ht" target="_blank" rel="noopener noreferrer">NCS ↗</a></span></footer>
+  </main>
+</body>
+</html>
